@@ -1,22 +1,27 @@
-import { Link } from "react-router-dom";
-
-export default function Navbar({ toggleSidebar }) {
+export default function Navbar({ toggleSidebar, toggleTheme, theme, colors }) {
   return (
-    <nav className="flex items-center justify-between px-6 py-3 bg-[#FFFFED]">
+    <nav
+      className="flex items-center justify-between px-6 py-3 transition-colors duration-300"
+      style={{ backgroundColor: colors[theme].navbar }}
+    >
       <div>
         <button onClick={toggleSidebar} className="cursor-pointer">
-          <i className="fa-solid fa-bars text-blue-400 text-3xl"></i>
+          <i className="fa-solid fa-bars text-3xl" style={{ color: colors[theme].icon }}></i>
         </button>
       </div>
+
       <div>
-        <h1 className="text-4xl font-bold"
-        style={{fontFamily:"Chelsea Market"}}>lightmode</h1>
+        <h1 style={{ color: colors[theme].text }} className="text-4xl font-bold">lightmode</h1>
       </div>
+
       <div className="flex items-center space-x-4">
-        <button className="text-blue-500 text-3xl">
-          <i className="fa-solid fa-toggle-off"></i>
+        <button onClick={toggleTheme} className="text-3xl">
+          {theme === "light" ? (
+            <i className="fa-regular fa-sun" style={{ color: colors[theme].icon }}></i>
+          ) : (
+            <i className="fa-solid fa-moon" style={{ color: colors[theme].icon }}></i>
+          )}
         </button>
-        <i className="fa-regular fa-sun text-3xl"></i>
       </div>
     </nav>
   );
