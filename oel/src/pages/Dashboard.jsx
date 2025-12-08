@@ -4,11 +4,12 @@ import Sidebar from "../components/Sidebar";
 import colors from "../utils/colors";
 import Content from "../components/Content";
 import { useMode } from "../context/ModeContext";
+import AchievementNotification from "../components/AchievementNotification";
 
 export default function Dashboard() {
   const [sidebarOpen, setSidebarOpen] = useState(true);
   const [theme, setTheme] = useState("light"); // 'light' or 'dark'
-  const { mode } = useMode(); // Get the current mode
+  const { mode, notification } = useMode(); // Get the current mode and notification
 
   const toggleTheme = () => {
     setTheme(theme === "light" ? "dark" : "light");
@@ -46,6 +47,7 @@ export default function Dashboard() {
           </div>
         </main>
       </div>
+      <AchievementNotification achievement={notification} />
     </div>
   );
 }

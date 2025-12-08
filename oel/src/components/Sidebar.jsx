@@ -1,7 +1,11 @@
 import { Link } from "react-router-dom";
 import MenuItem from "./MenuItem";
+import { useMode } from "../context/ModeContext";
+import AchievementsPanel from "./AchievementsPanel";
 
 export default function Sidebar({ isOpen, theme, colors }) {
+  const { mode } = useMode();
+
   return (
     <aside
       className={`h-full transition-all duration-300 rounded-r-lg overflow-hidden`}
@@ -73,6 +77,8 @@ export default function Sidebar({ isOpen, theme, colors }) {
             />
           </div>
         </div>
+
+        {mode === 'gamified' && <AchievementsPanel colors={colors} theme={theme} />}
       </div>
     </aside>
   );

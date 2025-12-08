@@ -8,18 +8,20 @@ const colors = {
     sidebarText: "#FFFFFF",
     sidebarHoverColor: "#ffffff",
     icon: "#3B82F6",      
-    card: "#F3F4F6"        
+    card: "#FFFFFF",
+    cardHover: "#F0F9FF"
   },
   dark: {
-    background: "#1F2937",  
+    background: "#0F172A",  
     text: "#F9FAFB",        
     textMuted: "#9CA3AF",
-    navbar: "#1F2937",       
-    sidebar: "#111827",     
+    navbar: "#1E293B",       
+    sidebar: "#0C1222",     
     sidebarText: "#F9FAFB",  
     sidebarHoverColor: "#ffffff",
     icon: "#FBBF24",         
-    card: "#374151"         
+    card: "#1E293B",
+    cardHover: "#334155"
   }
 };
 
