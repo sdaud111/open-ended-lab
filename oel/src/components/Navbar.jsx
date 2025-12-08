@@ -1,4 +1,7 @@
-export default function Navbar({ toggleSidebar, toggleTheme, theme, colors }) {
+import colors from "../utils/colors";
+import ModeSwitcher from './ModeSwitcher';
+
+export default function Navbar({ toggleSidebar, toggleTheme, theme }) {
   return (
     <nav
       className="flex items-center justify-between px-6 py-3 transition-colors duration-300"
@@ -15,6 +18,7 @@ export default function Navbar({ toggleSidebar, toggleTheme, theme, colors }) {
       </div>
 
       <div className="flex items-center space-x-4">
+        <ModeSwitcher />
         <button onClick={toggleTheme} className="text-3xl">
           {theme === "light" ? (
             <i className="fa-regular fa-sun" style={{ color: colors[theme].icon }}></i>

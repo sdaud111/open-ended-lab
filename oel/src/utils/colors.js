@@ -2,6 +2,7 @@ const colors = {
   light: {
     background: "#FFFFED",
     text: "#1F2937",      
+    textMuted: "#6B7280",
     navbar: "#FFFFED",
     sidebar: "#1E3A8A",  
     sidebarText: "#FFFFFF",
@@ -12,6 +13,7 @@ const colors = {
   dark: {
     background: "#1F2937",  
     text: "#F9FAFB",        
+    textMuted: "#9CA3AF",
     navbar: "#1F2937",       
     sidebar: "#111827",     
     sidebarText: "#F9FAFB",  

@@ -40,7 +40,7 @@ const courses = [
   {
     name: "TB&W",
     imageURL: "oel/src/assets/embedded.jpg",
-    progress: "93%",
+    progress: "100%",
     courseCode: "CS-340",
     classSection: "BESE-13B",
   },
