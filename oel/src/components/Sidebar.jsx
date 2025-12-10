@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import MenuItem from "./MenuItem";
 import { useMode } from "../context/ModeContext";
 import AchievementsPanel from "./AchievementsPanel";
+import StatsPanel from "./StatsPanel";
 
 export default function Sidebar({ isOpen, theme, colors }) {
   const { mode } = useMode();
@@ -18,12 +19,14 @@ export default function Sidebar({ isOpen, theme, colors }) {
       <div className="px-4 py-16 w-full h-full flex flex-col gap-8 justify-start text-lg font-semibold">
         <Link
           to=""
-          className="self-center text-4xl"
-          style={{ fontFamily: "Chelsea Market", color: colors[theme].sidebarText }} // <-- updated
+          className="self-center text-4xl transition-all duration-300"
+          style={{ fontFamily: "Chelsea Market", color: colors[theme].sidebarText }}
         >
-          lightmode
+          {mode === 'simple' ? '🍃 Simple' : ' Advanced'}
         </Link>
 
+        {mode === 'gamified' && <StatsPanel theme={theme} />}
+      
         <div className="flex flex-col gap-2">
           <div className="flex flex-col gap-8 justify-center">
             <MenuItem
